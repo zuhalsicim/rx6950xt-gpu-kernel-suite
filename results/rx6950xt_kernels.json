@@ -1,0 +1,109 @@
+{
+  "metadata": {
+    "timestamp_utc": "2026-12-27T13:52:39.087013+00:00",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10",
+    "gpu_device": "gfx1030",
+    "gpu_global_mem_gb": 17.16,
+    "cl_khr_fp64": true
+  },
+  "kernel1_gemm": {
+    "kernel": "gemm_lds_tiled_vs_naive",
+    "device": "gfx1030",
+    "sizes": [
+      {
+        "n": 1024,
+        "int8_weight_rel_frob_err": 0.007869,
+        "int8_weight_max_abs_err": 0.088295,
+        "fp32_naive": {
+          "min_ms": 2.628,
+          "gflops": 817.06,
+          "max_abs_err_vs_fp64_blas": 1.2582537130434446e-05
+        },
+        "fp32_tiled_16x16": {
+          "min_ms": 0.896,
+          "gflops": 2397.01,
+          "max_abs_err_vs_fp64_blas": 1.2582537130434446e-05
+        },
+        "fp32_lds_tiling_speedup": 2.93,
+        "fp64_naive": {
+          "min_ms": 3.112,
+          "gflops": 690.0,
+          "max_abs_err_vs_fp64_blas": 2.3092638912203256e-14
+        },
+        "fp64_tiled_16x16": {
+          "min_ms": 2.125,
+          "gflops": 1010.72,
+          "max_abs_err_vs_fp64_blas": 2.3092638912203256e-14
+        },
+        "fp64_lds_tiling_speedup": 1.46
+      },
+      {
+        "n": 2048,
+        "int8_weight_rel_frob_err": 0.008306,
+        "int8_weight_max_abs_err": 0.133101,
+        "fp32_naive": {
+          "min_ms": 17.522,
+          "gflops": 980.46,
+          "max_abs_err_vs_fp64_blas": 3.130807017193149e-05
+        },
+        "fp32_tiled_16x16": {
+          "min_ms": 5.588,
+          "gflops": 3074.2,
+          "max_abs_err_vs_fp64_blas": 3.130807017193149e-05
+        },
+        "fp32_lds_tiling_speedup": 3.14,
+        "fp64_naive": {
+          "min_ms": 30.576,
+          "gflops": 561.88,
+          "max_abs_err_vs_fp64_blas": 5.950795411990839e-14
+        },
+        "fp64_tiled_16x16": {
+          "min_ms": 13.967,
+          "gflops": 1230.02,
+          "max_abs_err_vs_fp64_blas": 5.950795411990839e-14
+        },
+        "fp64_lds_tiling_speedup": 2.19
+      }
+    ]
+  },
+  "kernel2_lj_md": {
+    "kernel": "lennard_jones_nve_velocity_verlet",
+    "device": "gfx1030",
+    "n_atoms": 2048,
+    "steps": 250,
+    "dt": 0.002,
+    "box_l": 22.0,
+    "fp64": {
+      "elapsed_sec": 0.1515,
+      "mpair_evals_per_sec": 6919.71,
+      "e_initial": -307.612796,
+      "e_final": -307.624517,
+      "relative_hamiltonian_drift": 3.8101326529676324e-05
+    },
+    "fp32": {
+      "elapsed_sec": 0.0844,
+      "mpair_evals_per_sec": 12424.31,
+      "e_initial": -307.612957,
+      "e_final": -307.624416,
+      "relative_hamiltonian_drift": 3.725077775043256e-05
+    },
+    "fp32_vs_fp64_speedup": 1.8
+  },
+  "kernel3_softmax": {
+    "kernel": "fused_online_softmax_vs_3pass",
+    "device": "gfx1030",
+    "shape": [
+      4096,
+      4096
+    ],
+    "elements": 16777216,
+    "fused_online_min_ms": 0.517,
+    "three_pass_min_ms": 13.547,
+    "fused_speedup": 26.2,
+    "fused_effective_gb_s": 259.61,
+    "fused_non_finite_count": 0,
+    "fused_max_abs_err_vs_fp64": 3.879005039397754e-08,
+    "three_pass_max_abs_err_vs_fp64": 3.879005039397754e-08
+  }
+}
