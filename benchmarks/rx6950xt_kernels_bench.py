@@ -12,7 +12,7 @@ import json
 import math
 import platform
 import time
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -547,7 +547,7 @@ def run_all() -> dict[str, Any]:
     _, dev, _, _ = select_best_opencl_gpu()
     return {
         "metadata": {
-            "timestamp_utc": datetime.now(timezone.utc).isoformat(),
+            "timestamp_utc": datetime.now(UTC).isoformat(),
             "platform": platform.platform(),
             "python": platform.python_version(),
             "gpu_device": dev.name.strip(),

@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use rx6950xt-gpu-kernel-suite or its hardware measurements, please cite it as below."
+title: "rx6950xt-gpu-kernel-suite: Custom OpenCL C GPU Kernels on AMD Radeon RX 6950 XT (gfx1030)"
+version: 0.1.0
+date-released: "2026-12-27"
+license: Apache-2.0
+repository-code: "https://github.com/zuhalsicim/rx6950xt-gpu-kernel-suite"
+authors:
+  - family-names: Karadavut
+    given-names: Zuhal
+keywords:
+  - opencl
+  - gpu
+  - amd-radeon
+  - gemm
+  - molecular-dynamics
+  - online-softmax
+  - scientific-computing
+  - benchmarking
