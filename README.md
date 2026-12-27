@@ -24,8 +24,34 @@
 | `3-pass global` | `13.547` | `1.00x` | `-` | `0` | `3.879e-08` |
 | `fused __local online` | `0.517` | `26.20x` | `259.61` | `0` | `3.879e-08` |
 
+## 4. Navi 21 `128 MB` Infinity Cache Bandwidth Cliff, FMA Roofline & LDS Bank-Conflict Sweep
+
+Measured on incompressible pseudo-random `float4` streams (`results/rx6950xt_cache_roofline.json`, UTC `2026-12-27T16:45:54Z`):
+
+### 4a. Vectorized `float4` STREAM Copy Bandwidth (`2 MB` -> `512 MB` Working Set)
+
+| Working Set (`src + dst`) | Best Time (s) | Effective Bandwidth (GB/s) | Memory Regime |
+| :---: | :---: | :---: | :--- |
+| `2 MB` | `0.00029` | `1844.92` | L2 / Launch-bound |
+| `8 MB` | `0.00071` | **`3022.07`** | **L2 / On-Chip Peak** |
+| `32 MB` | `0.00471` | `1824.23` | `128 MB` Infinity Cache |
+| `64 MB` | `0.00477` | `1799.92` | `128 MB` Infinity Cache |
+| `128 MB` | `0.00491` | `1747.95` | `128 MB` Infinity Cache |
+| `256 MB` | `0.00503` | `1706.72` | Read-resident `src` (`128 MB`) + write-bypass |
+| `512 MB` | `0.02041` | **`420.87`** | **GDDR6 DRAM Spill (`7.18x` cliff vs peak)** |
+
+### 4b. Sustained FMA Compute Roofline & `__local` (LDS) 32-Way Bank-Conflict Audit
+
+| Hardware Metric | Measured Result | Architectural Interpretation |
+| :--- | :---: | :--- |
+| Sustained FP32 FMA Roofline | **`24.164 TFLOP/s`** (`5.688 ms`) | 8-accumulator `float4` FMA saturating 80 RDNA 2 CUs |
+| Sustained Native FP64 FMA Roofline | **`1.594 TFLOP/s`** (`10.778 ms`) | Empirical **`15.16x`** FP32:FP64 ratio (matches RDNA 2 `1/16` rate) |
+| FP32 Roofline Ridge Point | **`57.41` FLOPs/byte (GDDR6)** vs **`8.00` FLOPs/byte (IC)** | Keeping tiles inside the `128 MB` IC cuts arithmetic intensity needed by `7.18x` |
+| LDS Stride-1 (conflict-free) vs Stride-32 (32-way conflict) | `1.911 ms` vs `20.627 ms` | **`10.79x`** serialized LDS bank-conflict penalty |
+
 ## Reproducing
 ```bash
 python benchmarks/rx6950xt_kernels_bench.py
-pytest -v tests/test_rx6950xt_kernels.py
+python benchmarks/rx6950xt_cache_roofline_bench.py
+pytest -v tests/
 ```

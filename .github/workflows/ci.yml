@@ -30,4 +30,4 @@ jobs:
         run: ruff check benchmarks tests
 
       - name: Run pytest suite
-        run: pytest -v tests/test_rx6950xt_kernels.py
+        run: pytest -v tests/

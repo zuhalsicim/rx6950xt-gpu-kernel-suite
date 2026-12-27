@@ -1,0 +1,109 @@
+{
+  "metadata": {
+    "timestamp_utc": "2026-12-27T16:45:54.754835+00:00",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10",
+    "gpu_device": "gfx1030",
+    "gpu_global_mem_gb": 17.16,
+    "cl_khr_fp64": true
+  },
+  "infinity_cache_sweep": [
+    {
+      "working_set_mb": 2,
+      "repeats": 256,
+      "best_sec": 0.00029,
+      "bandwidth_gb_s": 1844.92
+    },
+    {
+      "working_set_mb": 4,
+      "repeats": 256,
+      "best_sec": 0.00057,
+      "bandwidth_gb_s": 1880.79
+    },
+    {
+      "working_set_mb": 8,
+      "repeats": 256,
+      "best_sec": 0.00071,
+      "bandwidth_gb_s": 3022.07
+    },
+    {
+      "working_set_mb": 16,
+      "repeats": 256,
+      "best_sec": 0.00265,
+      "bandwidth_gb_s": 1620.25
+    },
+    {
+      "working_set_mb": 32,
+      "repeats": 256,
+      "best_sec": 0.00471,
+      "bandwidth_gb_s": 1824.23
+    },
+    {
+      "working_set_mb": 64,
+      "repeats": 128,
+      "best_sec": 0.00477,
+      "bandwidth_gb_s": 1799.92
+    },
+    {
+      "working_set_mb": 96,
+      "repeats": 85,
+      "best_sec": 0.0048,
+      "bandwidth_gb_s": 1783.21
+    },
+    {
+      "working_set_mb": 128,
+      "repeats": 64,
+      "best_sec": 0.00491,
+      "bandwidth_gb_s": 1747.95
+    },
+    {
+      "working_set_mb": 160,
+      "repeats": 51,
+      "best_sec": 0.00517,
+      "bandwidth_gb_s": 1654.56
+    },
+    {
+      "working_set_mb": 192,
+      "repeats": 43,
+      "best_sec": 0.00502,
+      "bandwidth_gb_s": 1723.72
+    },
+    {
+      "working_set_mb": 256,
+      "repeats": 32,
+      "best_sec": 0.00503,
+      "bandwidth_gb_s": 1706.72
+    },
+    {
+      "working_set_mb": 384,
+      "repeats": 21,
+      "best_sec": 0.00547,
+      "bandwidth_gb_s": 1545.78
+    },
+    {
+      "working_set_mb": 512,
+      "repeats": 16,
+      "best_sec": 0.02041,
+      "bandwidth_gb_s": 420.87
+    }
+  ],
+  "summary": {
+    "peak_on_chip_bandwidth_gb_s": 3022.07,
+    "dram_512mb_bandwidth_gb_s": 420.87,
+    "infinity_cache_cliff_ratio_x": 7.18,
+    "fp32_ridge_point_flops_per_byte_dram": 57.41,
+    "fp32_ridge_point_flops_per_byte_ic": 8.0
+  },
+  "fma_roofline": {
+    "fp32_sustained_tflops": 24.164,
+    "fp64_sustained_tflops": 1.594,
+    "fp32_to_fp64_ratio": 15.16,
+    "fp32_best_ms": 5.688,
+    "fp64_best_ms": 10.778
+  },
+  "lds_bank_conflict": {
+    "stride_1_conflict_free_ms": 1.911,
+    "stride_32_bank_conflict_ms": 20.627,
+    "bank_conflict_slowdown_x": 10.79
+  }
+}

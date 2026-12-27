@@ -1,0 +1,76 @@
+name: Release with SLSA Provenance
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to build and attest (e.g. v0.2.0)"
+        required: true
+
+permissions: {}
+
+jobs:
+  release:
+    name: Build, Attest SLSA Provenance & Publish Release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Verify suite before packaging
+        run: |
+          python -m pip install --upgrade pip
+          pip install numpy pytest ruff
+          ruff check benchmarks tests
+          pytest -v tests/
+
+      - name: Package release archive and SHA256SUMS
+        env:
+          TAG: ${{ github.ref_name }}
+          INPUT_TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          RELEASE_TAG="${INPUT_TAG:-$TAG}"
+          mkdir -p dist
+          ARCHIVE="dist/rx6950xt-gpu-kernel-suite-${RELEASE_TAG}.tar.gz"
+          tar -czf "$ARCHIVE" benchmarks results tests README.md LICENSE CITATION.cff
+          cp results/rx6950xt_kernels.json "dist/rx6950xt_kernels-${RELEASE_TAG}.json"
+          cp results/rx6950xt_cache_roofline.json "dist/rx6950xt_cache_roofline-${RELEASE_TAG}.json"
+          (cd dist && sha256sum * > SHA256SUMS.txt)
+          ls -la dist
+
+      - name: Generate SLSA Build Provenance Attestation
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: "dist/*"
+
+      - name: Create or update GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+          INPUT_TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          RELEASE_TAG="${INPUT_TAG:-$TAG}"
+          if gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$RELEASE_TAG" dist/* --clobber --repo "$GITHUB_REPOSITORY"
+          else
+            gh release create "$RELEASE_TAG" dist/* \
+              --repo "$GITHUB_REPOSITORY" \
+              --title "RX 6950 XT GPU Kernel Suite ${RELEASE_TAG}" \
+              --generate-notes
+          fi
