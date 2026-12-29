@@ -1,5 +1,11 @@
 # RX 6950 XT (`gfx1030`) Custom OpenCL C GPU Kernel Suite
 
+<p>
+  <a href="https://github.com/zuhalsicim/rx6950xt-gpu-kernel-suite/actions/workflows/ci.yml"><img src="https://github.com/zuhalsicim/rx6950xt-gpu-kernel-suite/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://codespaces.new/zuhalsicim/rx6950xt-gpu-kernel-suite"><img src="https://img.shields.io/badge/Open_in-GitHub_Codespaces-black?logo=github" alt="Open in GitHub Codespaces"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-blue.svg" alt="License: Apache-2.0"></a>
+</p>
+
 - **GPU:** `gfx1030` (`17.16 GB` VRAM, `cl_khr_fp64=True`)
 - **Generated (UTC):** `2026-12-27T13:52:39.087013+00:00` (`Windows-11-10.0.26300-SP0`, Python `3.12.10`)
 
@@ -54,4 +60,17 @@ Measured on incompressible pseudo-random `float4` streams (`results/rx6950xt_cac
 python benchmarks/rx6950xt_kernels_bench.py
 python benchmarks/rx6950xt_cache_roofline_bench.py
 pytest -v tests/
+```
+
+## Architecture
+
+```mermaid
+flowchart LR
+    H["Python PyOpenCL Host Harness"] --> K1["16x16 LDS-Tiled GEMM (FP32 / FP64 / INT8 Audit)"]
+    H --> K2["NVE Lennard-Jones MD (Energy Conservation Check)"]
+    H --> K3["Fused Online-Softmax Kernel"]
+    K1 --> G["AMD Radeon RX 6950 XT (gfx1030, 17.16 GB)"]
+    K2 --> G
+    K3 --> G
+    G --> V["Reference NumPy Parity & Speedup Report"]
 ```
